@@ -1,5 +1,5 @@
 
-name: ARROW MASTER APK Build
+name: ARROW MASTER APK
 
 on:
   workflow_dispatch:
@@ -24,7 +24,16 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Build APK
-        run: |
-          echo "Android project setup is required before building."
-          
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build ARROW MASTER APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARROW-MASTER-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
